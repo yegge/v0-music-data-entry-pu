@@ -1,0 +1,148 @@
+'use client'
+
+import { useEffect, useState, use } from 'react'
+import Link from 'next/link'
+import { AlbumDatasheet, type Album } from '@/components/album-datasheet'
+import { Button } from '@/components/ui/button'
+import { Spinner } from '@/components/ui/spinner'
+import { ArrowLeft, Plus, RefreshCw } from 'lucide-react'
+import { Toaster } from 'sonner'
+
+interface ArchivedTrack {
+  id: string
+  original_track_id: string
+  track_number: string
+  track_title: string
+  title_type: 'working' | 'official'
+  audio_pathname?: string
+  key_signature?: string
+  bpm?: number
+  time_signature?: string
+  commentary?: string
+  guitar_tuning: string
+  bass_tuning: string
+  archived_at: string
+  original_created_at: string
+  original_updated_at: string
+}
+
+export default function AlbumPage({ params }: { params: Promise<{ albumNumber: string }> }) {
+  const { albumNumber } = use(params)
+  const [album, setAlbum] = useState<Album | null>(null)
+  const [archiveData, setArchiveData] = useState<Record<string, ArchivedTrack[]>>({})
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const fetchData = async () => {
+    setIsLoading(true)
+    setError(null)
+    
+    try {
+      const response = await fetch('/api/tracks')
+      if (!response.ok) {
+        throw new Error('Failed to fetch data')
+      }
+      
+      const data = await response.json()
+      const foundAlbum = (data.albums || []).find(
+        (a: Album) => a.album_number === decodeURIComponent(albumNumber)
+      )
+
+      if (!foundAlbum) {
+        setError('Album not found')
+        return
+      }
+
+      setAlbum(foundAlbum)
+
+      // Fetch archive data for each track
+      const archivePromises = foundAlbum.tracks.map(async (track: { id: string }) => {
+        try {
+          const archiveResponse = await fetch(`/api/tracks/${track.id}`)
+          if (archiveResponse.ok) {
+            const archiveData = await archiveResponse.json()
+            return { trackId: track.id, archive: archiveData.archive || [] }
+          }
+        } catch {
+          // Ignore errors
+        }
+        return { trackId: track.id, archive: [] }
+      })
+
+      const archiveResults = await Promise.all(archivePromises)
+      const archiveMap: Record<string, ArchivedTrack[]> = {}
+      archiveResults.forEach(({ trackId, archive }) => {
+        archiveMap[trackId] = archive
+      })
+      setArchiveData(archiveMap)
+    } catch (err) {
+      console.error('Fetch error:', err)
+      setError('Failed to load album')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchData()
+  }, [albumNumber])
+
+  return (
+    <main className="min-h-screen bg-background">
+      <Toaster position="top-right" />
+      
+      {/* Header */}
+      <header className="border-b border-border bg-card">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+          <div className="flex items-center gap-4">
+            <Link href="/datasheets">
+              <Button variant="ghost" size="icon">
+                <ArrowLeft className="h-5 w-5" />
+              </Button>
+            </Link>
+            <div>
+              <h1 className="text-2xl font-bold text-foreground">
+                Album {decodeURIComponent(albumNumber)}
+              </h1>
+              <p className="text-sm text-muted-foreground">Album Datasheet</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="icon" onClick={fetchData} disabled={isLoading}>
+              <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+            </Button>
+            <Link href="/form">
+              <Button>
+                <Plus className="mr-2 h-4 w-4" />
+                New Track
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Content */}
+      <div className="mx-auto max-w-5xl px-4 py-8">
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center py-16">
+            <Spinner className="h-8 w-8" />
+            <p className="mt-4 text-muted-foreground">Loading album...</p>
+          </div>
+        ) : error ? (
+          <div className="flex flex-col items-center justify-center py-16">
+            <p className="text-destructive">{error}</p>
+            <Link href="/datasheets" className="mt-4">
+              <Button variant="outline">Back to Datasheets</Button>
+            </Link>
+          </div>
+        ) : album ? (
+          <AlbumDatasheet 
+            album={album} 
+            archiveData={archiveData}
+            onUpdate={fetchData}
+          />
+        ) : null}
+      </div>
+    </main>
+  )
+}
