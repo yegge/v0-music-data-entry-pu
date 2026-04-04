@@ -33,13 +33,13 @@ export function WaveformPlayer({ audioUrl, notes, onNotesChange, readOnly = fals
 
     const wavesurfer = WaveSurfer.create({
       container: containerRef.current,
-      waveColor: '#94a3b8',
-      progressColor: '#3b82f6',
-      cursorColor: '#1e40af',
-      barWidth: 2,
-      barGap: 1,
-      barRadius: 2,
-      height: 100,
+      waveColor: 'rgba(167, 139, 250, 0.4)',
+      progressColor: 'rgba(167, 139, 250, 0.9)',
+      cursorColor: 'rgba(96, 165, 250, 0.8)',
+      barWidth: 3,
+      barGap: 2,
+      barRadius: 3,
+      height: 120,
       normalize: true,
     })
 
@@ -107,7 +107,7 @@ export function WaveformPlayer({ audioUrl, notes, onNotesChange, readOnly = fals
 
   return (
     <div className="space-y-4">
-      <div className="relative rounded-lg border border-border bg-muted/30 p-4">
+      <div className="relative glass-card rounded-2xl p-5">
         <div ref={containerRef} className="w-full" />
         
         {/* Note markers */}
@@ -120,7 +120,7 @@ export function WaveformPlayer({ audioUrl, notes, onNotesChange, readOnly = fals
               onClick={() => seekToNote(note.timestamp)}
               title={note.text}
             >
-              <div className="h-3 w-3 rounded-full bg-chart-1 ring-2 ring-background" />
+              <div className="h-3 w-3 rounded-full bg-accent ring-2 ring-accent/30 shadow-lg shadow-accent/50" />
             </div>
           ))}
         </div>
@@ -148,7 +148,7 @@ export function WaveformPlayer({ audioUrl, notes, onNotesChange, readOnly = fals
 
       {/* Add note dialog */}
       {isAddingNote && selectedTimestamp !== null && (
-        <div className="flex items-center gap-2 rounded-lg border border-border bg-card p-3">
+        <div className="glass-card flex items-center gap-3 rounded-xl p-4">
           <span className="text-sm font-medium">
             Note at {formatTime(selectedTimestamp)}:
           </span>
@@ -192,12 +192,12 @@ export function WaveformPlayer({ audioUrl, notes, onNotesChange, readOnly = fals
             {notes.map((note, index) => (
               <div
                 key={index}
-                className="flex items-center gap-2 rounded border border-border bg-card/50 px-3 py-2"
+                className="glass flex items-center gap-3 rounded-xl px-4 py-3"
               >
                 <button
                   type="button"
                   onClick={() => seekToNote(note.timestamp)}
-                  className="font-mono text-sm text-chart-1 hover:underline"
+                  className="font-mono text-sm text-accent hover:text-accent/80 transition-colors"
                 >
                   {formatTime(note.timestamp)}
                 </button>

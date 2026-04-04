@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { AlbumDatasheet, type Album } from '@/components/album-datasheet'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
-import { ArrowLeft, Plus, RefreshCw } from 'lucide-react'
+import { ArrowLeft, Plus, RefreshCw, Disc } from 'lucide-react'
 import { Toaster } from 'sonner'
 
 interface ArchivedTrack {
@@ -88,31 +88,36 @@ export default function AlbumPage({ params }: { params: Promise<{ albumNumber: s
   }, [albumNumber])
 
   return (
-    <main className="min-h-screen bg-background">
-      <Toaster position="top-right" />
+    <main className="min-h-screen">
+      <Toaster position="top-right" theme="dark" />
       
       {/* Header */}
-      <header className="border-b border-border bg-card">
+      <header className="glass border-b border-border/50">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
           <div className="flex items-center gap-4">
             <Link href="/datasheets">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="glass border-border/50">
                 <ArrowLeft className="h-5 w-5" />
               </Button>
             </Link>
-            <div>
-              <h1 className="text-2xl font-bold text-foreground">
-                Album {decodeURIComponent(albumNumber)}
-              </h1>
-              <p className="text-sm text-muted-foreground">Album Datasheet</p>
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                <Disc className="h-5 w-5 text-primary" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-foreground">
+                  Album {decodeURIComponent(albumNumber)}
+                </h1>
+                <p className="text-sm text-muted-foreground">Album Datasheet</p>
+              </div>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="icon" onClick={fetchData} disabled={isLoading}>
+            <Button variant="outline" size="icon" onClick={fetchData} disabled={isLoading} className="glass border-border/50">
               <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
             </Button>
             <Link href="/form">
-              <Button>
+              <Button className="glow-primary">
                 <Plus className="mr-2 h-4 w-4" />
                 New Track
               </Button>
@@ -124,15 +129,15 @@ export default function AlbumPage({ params }: { params: Promise<{ albumNumber: s
       {/* Content */}
       <div className="mx-auto max-w-5xl px-4 py-8">
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-16">
-            <Spinner className="h-8 w-8" />
+          <div className="glass-card flex flex-col items-center justify-center rounded-2xl py-20">
+            <Spinner className="h-8 w-8 text-primary" />
             <p className="mt-4 text-muted-foreground">Loading album...</p>
           </div>
         ) : error ? (
-          <div className="flex flex-col items-center justify-center py-16">
+          <div className="glass-card flex flex-col items-center justify-center rounded-2xl py-20">
             <p className="text-destructive">{error}</p>
             <Link href="/datasheets" className="mt-4">
-              <Button variant="outline">Back to Datasheets</Button>
+              <Button variant="outline" className="glass">Back to Datasheets</Button>
             </Link>
           </div>
         ) : album ? (

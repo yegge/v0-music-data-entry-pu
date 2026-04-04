@@ -314,7 +314,7 @@ export function TrackForm({ existingTrack, onSuccess }: TrackFormProps) {
         <Label>Audio File (M4A only)</Label>
         <div
           onClick={() => fileInputRef.current?.click()}
-          className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-border bg-muted/30 p-8 transition-colors hover:bg-muted/50"
+          className="glass-card flex cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border/50 p-10 transition-all hover:border-primary/50 hover:glow-accent"
         >
           {isUploading ? (
             <>
@@ -362,7 +362,7 @@ export function TrackForm({ existingTrack, onSuccess }: TrackFormProps) {
 
       {/* Audio Analysis Results */}
       {(keySignature || bpm || timeSignature || isAnalyzing) && (
-        <div className="rounded-lg border border-border bg-card p-4">
+        <div className="glass-card rounded-2xl p-5">
           <h3 className="mb-3 text-sm font-semibold text-foreground flex items-center gap-2">
             {isAnalyzing && <Spinner className="h-4 w-4" />}
             Audio Analysis

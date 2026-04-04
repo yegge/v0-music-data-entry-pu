@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { AlbumDatasheet, type Album } from '@/components/album-datasheet'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
-import { Plus, Disc, RefreshCw } from 'lucide-react'
+import { Plus, Disc, RefreshCw, Music } from 'lucide-react'
 import { Toaster } from 'sonner'
 
 interface ArchivedTrack {
@@ -80,24 +80,29 @@ export default function DatasheetsPage() {
   }, [])
 
   return (
-    <main className="min-h-screen bg-background">
-      <Toaster position="top-right" />
+    <main className="min-h-screen">
+      <Toaster position="top-right" theme="dark" />
       
       {/* Header */}
-      <header className="border-b border-border bg-card">
+      <header className="glass border-b border-border/50">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-          <div>
-            <h1 className="text-2xl font-bold text-foreground">Datasheets</h1>
-            <p className="text-sm text-muted-foreground">
-              View all album and track datasheets
-            </p>
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+              <Music className="h-5 w-5 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-xl font-bold text-foreground">Datasheets</h1>
+              <p className="text-sm text-muted-foreground">
+                View all album and track datasheets
+              </p>
+            </div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="icon" onClick={fetchData} disabled={isLoading}>
+            <Button variant="outline" size="icon" onClick={fetchData} disabled={isLoading} className="glass border-border/50">
               <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
             </Button>
             <Link href="/form">
-              <Button>
+              <Button className="glow-primary">
                 <Plus className="mr-2 h-4 w-4" />
                 New Track
               </Button>
@@ -109,28 +114,28 @@ export default function DatasheetsPage() {
       {/* Content */}
       <div className="mx-auto max-w-5xl px-4 py-8">
         {isLoading ? (
-          <div className="flex flex-col items-center justify-center py-16">
-            <Spinner className="h-8 w-8" />
+          <div className="glass-card flex flex-col items-center justify-center rounded-2xl py-20">
+            <Spinner className="h-8 w-8 text-primary" />
             <p className="mt-4 text-muted-foreground">Loading datasheets...</p>
           </div>
         ) : error ? (
-          <div className="flex flex-col items-center justify-center py-16">
+          <div className="glass-card flex flex-col items-center justify-center rounded-2xl py-20">
             <p className="text-destructive">{error}</p>
-            <Button variant="outline" className="mt-4" onClick={fetchData}>
+            <Button variant="outline" className="mt-4 glass" onClick={fetchData}>
               Try Again
             </Button>
           </div>
         ) : albums.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted">
-              <Disc className="h-8 w-8 text-muted-foreground" />
+          <div className="glass-card flex flex-col items-center justify-center rounded-2xl py-20">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-muted/50">
+              <Disc className="h-10 w-10 text-muted-foreground" />
             </div>
-            <h2 className="mt-4 text-lg font-medium text-foreground">No datasheets yet</h2>
-            <p className="mt-1 text-muted-foreground">
+            <h2 className="mt-6 text-lg font-medium text-foreground">No datasheets yet</h2>
+            <p className="mt-2 text-muted-foreground">
               Submit a track to create your first datasheet
             </p>
-            <Link href="/form" className="mt-4">
-              <Button>
+            <Link href="/form" className="mt-6">
+              <Button className="glow-primary">
                 <Plus className="mr-2 h-4 w-4" />
                 Create First Track
               </Button>
@@ -139,17 +144,17 @@ export default function DatasheetsPage() {
         ) : (
           <div className="space-y-8">
             {/* Album Index */}
-            <nav className="rounded-lg border border-border bg-card p-4">
-              <h2 className="mb-3 text-sm font-semibold text-foreground">Quick Navigation</h2>
+            <nav className="glass-card rounded-2xl p-5">
+              <h2 className="mb-4 text-sm font-semibold text-foreground">Quick Navigation</h2>
               <div className="flex flex-wrap gap-2">
                 {albums.map((album) => (
                   <a
                     key={album.id}
                     href={`#album-${album.album_number}`}
-                    className="rounded-md border border-border bg-muted/50 px-3 py-1.5 text-sm font-medium transition-colors hover:bg-muted"
+                    className="glass rounded-lg px-4 py-2 text-sm font-medium transition-all hover:bg-primary/10 hover:text-primary"
                   >
                     Album {album.album_number}
-                    <span className="ml-1 text-muted-foreground">
+                    <span className="ml-2 text-muted-foreground">
                       ({album.tracks.filter((t) => !t.is_archived).length})
                     </span>
                   </a>

@@ -86,11 +86,11 @@ export function AlbumDatasheet({ album, archiveData = {}, onUpdate }: AlbumDatas
   }
 
   return (
-    <div className="rounded-xl border border-border bg-card shadow-sm">
+    <div className="glass-card rounded-2xl overflow-hidden">
       {/* Album Header */}
-      <header className="border-b border-border bg-muted/30 p-6">
+      <header className="border-b border-border/30 bg-white/5 p-6">
         <div className="flex items-start gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-primary/10">
+          <div className="glass flex h-16 w-16 items-center justify-center rounded-2xl glow-primary">
             <Disc className="h-8 w-8 text-primary" />
           </div>
           <div className="flex-1">
@@ -111,7 +111,7 @@ export function AlbumDatasheet({ album, archiveData = {}, onUpdate }: AlbumDatas
       </header>
 
       {/* Tracks List */}
-      <div className="divide-y divide-border">
+      <div className="divide-y divide-border/30">
         {sortedTracks.length === 0 ? (
           <div className="p-8 text-center text-muted-foreground">
             No tracks in this album yet.
@@ -127,10 +127,10 @@ export function AlbumDatasheet({ album, archiveData = {}, onUpdate }: AlbumDatas
                 <button
                   type="button"
                   onClick={() => toggleTrack(track.id)}
-                  className="flex w-full items-center justify-between p-4 text-left transition-colors hover:bg-muted/50"
+                  className="flex w-full items-center justify-between p-4 text-left transition-all hover:bg-white/5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 font-mono text-sm font-medium text-primary">
+                    <span className="glass flex h-9 w-9 items-center justify-center rounded-xl font-mono text-sm font-semibold text-primary">
                       {track.track_number}
                     </span>
                     <div>
@@ -178,7 +178,7 @@ export function AlbumDatasheet({ album, archiveData = {}, onUpdate }: AlbumDatas
 
                 {/* Track Expanded View */}
                 {isExpanded && (
-                  <div className="border-t border-border bg-background p-4">
+                  <div className="border-t border-border/30 bg-white/[0.02] p-5">
                     <TrackDatasheet
                       track={track}
                       albumNumber={album.album_number}
@@ -246,7 +246,7 @@ export function AlbumDatasheet({ album, archiveData = {}, onUpdate }: AlbumDatas
                 <p className="text-center text-muted-foreground">No archived versions</p>
               ) : (
                 viewingArchive.archive.map((archived, index) => (
-                  <div key={archived.id} className="rounded-lg border border-border p-4">
+                  <div key={archived.id} className="glass rounded-xl p-4">
                     <div className="mb-2 flex items-center justify-between">
                       <Badge variant="outline">Version {viewingArchive.archive.length - index}</Badge>
                       <span className="text-xs text-muted-foreground">

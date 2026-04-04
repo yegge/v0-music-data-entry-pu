@@ -62,7 +62,7 @@ function TuningDisplay({
         {notes.map((note, index) => (
           <div
             key={index}
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-border bg-card text-sm font-medium"
+            className="glass flex h-11 w-11 items-center justify-center rounded-xl text-sm font-semibold text-foreground"
           >
             {note}
           </div>
@@ -71,7 +71,7 @@ function TuningDisplay({
         {Array.from({ length: Math.max(0, stringCount - notes.length) }).map((_, i) => (
           <div
             key={`empty-${i}`}
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-dashed border-border/50"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-dashed border-border/30"
           />
         ))}
       </div>
@@ -97,8 +97,8 @@ export function TuningChart({
   const selectedBassTuning = BASS_TUNINGS.find((t) => t.name === bassTuning) || BASS_TUNINGS[0]
 
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
-      <h3 className="mb-4 text-sm font-semibold text-foreground">Instrument Tuning</h3>
+    <div className="glass-card rounded-2xl p-5">
+      <h3 className="mb-5 text-sm font-semibold text-foreground">Instrument Tuning</h3>
       
       <div className="grid gap-6 md:grid-cols-2">
         {/* Guitar Tuning */}
@@ -125,7 +125,7 @@ export function TuningChart({
               </SelectContent>
             </Select>
           ) : (
-            <div className="rounded border border-border bg-muted/50 px-3 py-2 text-sm">
+            <div className="glass rounded-xl px-4 py-2.5 text-sm font-medium">
               {guitarTuning}
             </div>
           )}
@@ -161,7 +161,7 @@ export function TuningChart({
               </SelectContent>
             </Select>
           ) : (
-            <div className="rounded border border-border bg-muted/50 px-3 py-2 text-sm">
+            <div className="glass rounded-xl px-4 py-2.5 text-sm font-medium">
               {bassTuning}
             </div>
           )}

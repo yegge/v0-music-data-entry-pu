@@ -56,9 +56,9 @@ export function TrackDatasheet({
     : null
 
   return (
-    <article className="rounded-lg border border-border bg-card">
+    <article className="glass rounded-2xl overflow-hidden">
       {/* Header */}
-      <header className="border-b border-border p-4">
+      <header className="border-b border-border/30 p-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
@@ -93,7 +93,7 @@ export function TrackDatasheet({
 
       {/* Audio Section */}
       {audioUrl && (
-        <section className="border-b border-border p-4">
+        <section className="border-b border-border/30 p-5">
           <div className="mb-3 flex items-center gap-2">
             <Music className="h-4 w-4 text-muted-foreground" />
             <h3 className="text-sm font-medium text-foreground">Audio</h3>
@@ -109,33 +109,33 @@ export function TrackDatasheet({
 
       {/* Analysis Section */}
       {(track.key_signature || track.bpm || track.time_signature) && (
-        <section className="border-b border-border p-4">
-          <h3 className="mb-3 text-sm font-medium text-foreground">Audio Analysis</h3>
-          <div className="flex flex-wrap gap-4">
+        <section className="border-b border-border/30 p-5">
+          <h3 className="mb-4 text-sm font-medium text-foreground">Audio Analysis</h3>
+          <div className="flex flex-wrap gap-3">
             {track.key_signature && (
-              <div className="flex items-center gap-2 rounded-md border border-border bg-muted/50 px-3 py-2">
-                <Hash className="h-4 w-4 text-muted-foreground" />
+              <div className="glass flex items-center gap-3 rounded-xl px-4 py-3">
+                <Hash className="h-4 w-4 text-primary" />
                 <div>
                   <div className="text-xs text-muted-foreground">Key</div>
-                  <div className="font-medium">{track.key_signature}</div>
+                  <div className="font-semibold">{track.key_signature}</div>
                 </div>
               </div>
             )}
             {track.bpm && (
-              <div className="flex items-center gap-2 rounded-md border border-border bg-muted/50 px-3 py-2">
-                <Gauge className="h-4 w-4 text-muted-foreground" />
+              <div className="glass flex items-center gap-3 rounded-xl px-4 py-3">
+                <Gauge className="h-4 w-4 text-primary" />
                 <div>
                   <div className="text-xs text-muted-foreground">BPM</div>
-                  <div className="font-medium">{track.bpm}</div>
+                  <div className="font-semibold">{track.bpm}</div>
                 </div>
               </div>
             )}
             {track.time_signature && (
-              <div className="flex items-center gap-2 rounded-md border border-border bg-muted/50 px-3 py-2">
-                <Clock className="h-4 w-4 text-muted-foreground" />
+              <div className="glass flex items-center gap-3 rounded-xl px-4 py-3">
+                <Clock className="h-4 w-4 text-primary" />
                 <div>
                   <div className="text-xs text-muted-foreground">Time</div>
-                  <div className="font-medium">{track.time_signature}</div>
+                  <div className="font-semibold">{track.time_signature}</div>
                 </div>
               </div>
             )}
@@ -144,7 +144,7 @@ export function TrackDatasheet({
       )}
 
       {/* Tuning Section */}
-      <section className="border-b border-border p-4">
+      <section className="border-b border-border/30 p-5">
         <TuningChart
           guitarTuning={track.guitar_tuning || 'Standard'}
           bassTuning={track.bass_tuning || 'Standard'}
@@ -156,17 +156,17 @@ export function TrackDatasheet({
 
       {/* Commentary Section */}
       {track.commentary && (
-        <section className="border-b border-border p-4">
-          <h3 className="mb-2 text-sm font-medium text-foreground">Commentary</h3>
-          <div className="whitespace-pre-wrap rounded-md bg-muted/30 p-3 text-sm text-foreground">
+        <section className="border-b border-border/30 p-5">
+          <h3 className="mb-3 text-sm font-medium text-foreground">Commentary</h3>
+          <div className="glass whitespace-pre-wrap rounded-xl p-4 text-sm text-foreground leading-relaxed">
             {track.commentary}
           </div>
         </section>
       )}
 
       {/* Footer */}
-      <footer className="p-4">
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
+      <footer className="p-5">
+        <div className="flex items-center justify-between text-xs text-muted-foreground bg-white/[0.02] rounded-xl px-4 py-3">
           <span>Created: {new Date(track.created_at).toLocaleString()}</span>
           <span>Updated: {new Date(track.updated_at).toLocaleString()}</span>
         </div>
